@@ -1,0 +1,924 @@
+
+/* =========================================
+   ОСНОВА
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Open Sans", sans-serif;
+    color: #1a1a1a;
+    background: #f7f7f7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+:root {
+    --orange: #f26522;
+    --orange-dark: #d94f12;
+    --black: #1a1a1a;
+}
+
+
+/* =========================================
+   ВЕРХНИЙ HEADER
+========================================= */
+
+.top-header {
+    min-height: 105px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 2.8%;
+    gap: 30px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+}
+
+.logo {
+    font-family: "Oswald", sans-serif;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--orange);
+    letter-spacing: -1px;
+}
+
+.header-description {
+    font-size: 17px;
+    color: #888;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.phone-icon {
+    width: 32px;
+    height: 32px;
+}
+
+.phone {
+    font-size: 20px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   ЧЁРНАЯ НАВИГАЦИЯ
+========================================= */
+
+.navigation {
+    min-height: 73px;
+    background: var(--black);
+    color: #fff;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 2.8%;
+    gap: 25px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(30px, 4vw, 78px);
+}
+
+.nav-links a {
+    font-size: 19px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--orange);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+.nav-search {
+    border: none;
+    background: transparent;
+    color: #fff;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 16px;
+    padding: 10px;
+}
+
+.nav-search svg {
+    width: 30px;
+    height: 30px;
+}
+
+.nav-search:hover {
+    color: var(--orange);
+}
+
+
+/* =========================================
+   ПОИСК
+========================================= */
+
+.search-wrapper {
+    position: relative;
+}
+
+.search-box {
+    position: absolute;
+    top: calc(100% + 15px);
+    right: 0;
+
+    width: 300px;
+    padding: 12px;
+
+    display: none;
+    gap: 8px;
+
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    border-radius: 5px;
+    z-index: 100;
+}
+
+.search-box.active {
+    display: flex;
+}
+
+.search-box input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+
+    border: 1px solid #ddd;
+    outline: none;
+    border-radius: 3px;
+}
+
+.search-box input:focus {
+    border-color: var(--orange);
+}
+
+.search-box button {
+    background: var(--orange);
+    color: #fff;
+    border: none;
+    border-radius: 3px;
+    padding: 0 12px;
+}
+
+
+/* =========================================
+   ЗАПРОС
+========================================= */
+
+.request-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 2px;
+
+    min-width: 72px;
+    color: #fff;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.request-action svg {
+    width: 30px;
+    height: 34px;
+}
+
+#request-count {
+    color: var(--orange);
+    font-weight: 700;
+}
+
+.request-action:hover {
+    color: var(--orange);
+}
+
+
+/* =========================================
+   ПРОФИЛЬ
+========================================= */
+
+.profile-action {
+    background: var(--orange);
+    color: #1a1a1a;
+
+    width: 89px;
+    min-height: 48px;
+
+    border-radius: 4px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 1px;
+    font-size: 14px;
+
+    transition: background 0.2s;
+}
+
+.profile-action svg {
+    width: 24px;
+    height: 24px;
+}
+
+.profile-action:hover {
+    background: #ff7b37;
+}
+
+
+/* =========================================
+   ОСНОВНОЙ КОНТЕЙНЕР
+========================================= */
+
+.main-container {
+    max-width: 1400px;
+    width: 94%;
+    margin: 35px auto 60px;
+}
+
+.breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    font-size: 14px;
+    color: #777;
+
+    margin-bottom: 25px;
+}
+
+.breadcrumbs a:hover {
+    color: var(--orange);
+}
+
+#crumb-name {
+    color: #333;
+}
+
+
+/* =========================================
+   КАРТОЧКА ТОВАРА
+========================================= */
+
+.product-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+    gap: 40px;
+    padding: 35px;
+
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+
+/* =========================================
+   ИЗОБРАЖЕНИЕ
+========================================= */
+
+.product-image-block {
+    min-width: 0;
+}
+
+.product-image {
+    width: 100%;
+    height: 420px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 5px;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    padding: 20px;
+
+    display: none;
+}
+
+.image-placeholder {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f3f3f3;
+    color: #888;
+    font-size: 16px;
+}
+
+
+/* =========================================
+   ИНФОРМАЦИЯ О ТОВАРЕ
+========================================= */
+
+.product-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.product-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.product-sku {
+    font-size: 14px;
+    color: #777;
+}
+
+.product-category {
+    background: #f2f2f2;
+    border-radius: 20px;
+    padding: 6px 12px;
+
+    font-size: 13px;
+    color: #555;
+}
+
+.product-info h1 {
+    font-family: "Oswald", sans-serif;
+    font-size: 34px;
+    line-height: 1.25;
+
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.product-description {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.availability {
+    color: #268644;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.price-block {
+    margin-top: auto;
+    margin-bottom: 25px;
+}
+
+.price-label {
+    display: block;
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 5px;
+}
+
+.price {
+    font-family: "Oswald", sans-serif;
+    font-size: 36px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   КНОПКИ
+========================================= */
+
+.product-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.add-button {
+    min-height: 48px;
+    padding: 12px 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background: var(--orange);
+    border: none;
+    border-radius: 5px;
+
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+
+    transition: background 0.2s, transform 0.2s;
+}
+
+.add-button:hover {
+    background: var(--orange-dark);
+}
+
+.add-button:active {
+    transform: scale(0.98);
+}
+
+.button-count {
+    font-weight: 700;
+}
+
+
+/* =========================================
+   КНОПКА PDF
+========================================= */
+
+.pdf-button {
+    width: 48px;
+    height: 48px;
+
+    background: #e85d18;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 5px;
+    text-decoration: none;
+    flex-shrink: 0;
+
+    transition: background 0.2s ease;
+}
+
+.pdf-button:hover {
+    background: #c94b10;
+}
+
+.pdf-button svg {
+    width: 28px;
+    height: 28px;
+    display: block;
+}
+
+
+/* =========================================
+   ХАРАКТЕРИСТИКИ
+========================================= */
+
+.specifications-section {
+    margin-top: 40px;
+    background: #fff;
+
+    padding: 30px 35px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+.specifications-section h2 {
+    font-family: "Oswald", sans-serif;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.specifications {
+    display: flex;
+    flex-direction: column;
+}
+
+.spec-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    padding: 16px 0;
+    gap: 20px;
+
+    border-bottom: 1px solid #eee;
+}
+
+.spec-row:last-child {
+    border-bottom: none;
+}
+
+.spec-label {
+    color: #777;
+    font-size: 15px;
+}
+
+.spec-value {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    background: #1a1a1a;
+    color: #fff;
+    padding: 35px 5%;
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-logo {
+    font-family: "Oswald", sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--orange);
+}
+
+.footer-content p {
+    color: #bbb;
+}
+
+.footer-content > a:last-child {
+    color: #fff;
+}
+
+
+/* =========================================
+   TOAST
+========================================= */
+
+.toast {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+
+    background: #1a1a1a;
+    color: #fff;
+
+    padding: 16px 22px;
+    border-radius: 5px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+
+    transition: all 0.3s;
+    z-index: 999;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+/* Стили для статуса наличия */
+.availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding: 6px 12px;
+    border-radius: 4px;
+}
+
+/* Зеленый — В наличии */
+.availability.in-stock {
+    color: #28A745;
+    background: rgba(40, 167, 69, 0.1);
+}
+.availability.in-stock::before {
+    content: "●";
+    font-size: 18px;
+    line-height: 1;
+}
+
+/* Красный — Нет в наличии */
+.availability.out-of-stock {
+    color: #DC3545;
+    background: rgba(220, 53, 69, 0.1);
+}
+.availability.out-of-stock::before {
+    content: "✕";
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Оранжевый — Скоро будет */
+.availability.coming-soon {
+    color: #F26522;
+    background: rgba(242, 101, 34, 0.1);
+}
+.availability.coming-soon::before {
+    content: "⏳";
+    font-size: 14px;
+}
+
+/* =========================================
+   АДАПТИВНОСТЬ
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .header-left {
+        gap: 35px;
+    }
+
+    .nav-links {
+        gap: 25px;
+    }
+
+    .nav-links a {
+        font-size: 16px;
+    }
+
+    .nav-actions {
+        gap: 15px;
+    }
+
+    .product-card {
+        gap: 25px;
+        padding: 25px;
+    }
+
+    .product-image {
+        height: 350px;
+    }
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .top-header {
+        padding: 20px;
+    }
+
+    .header-left {
+        gap: 20px;
+    }
+
+    .logo {
+        font-size: 36px;
+    }
+
+    .header-description {
+        font-size: 14px;
+    }
+
+    .phone {
+        font-size: 16px;
+    }
+
+    .navigation {
+        flex-wrap: wrap;
+        padding: 15px 20px;
+        gap: 20px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .nav-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .product-card {
+        grid-template-columns: 1fr;
+    }
+
+    .product-image {
+        height: 400px;
+    }
+
+    .product-info h1 {
+        font-size: 30px;
+    }
+}
+
+
+/* =========================================
+   МОБИЛЬНЫЕ
+========================================= */
+
+@media (max-width: 600px) {
+
+    .top-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .header-left {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .logo {
+        font-size: 36px;
+    }
+
+    .header-description {
+        font-size: 13px;
+    }
+
+    .header-right {
+        gap: 12px;
+    }
+
+    .phone-icon {
+        width: 25px;
+        height: 25px;
+    }
+
+    .phone {
+        font-size: 16px;
+    }
+
+    .navigation {
+        padding: 15px;
+    }
+
+    .nav-links {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 15px;
+    }
+
+    .nav-actions {
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .nav-search {
+        padding: 5px;
+        font-size: 14px;
+    }
+
+    .nav-search svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .request-action {
+        font-size: 12px;
+        min-width: 55px;
+    }
+
+    .request-action svg {
+        width: 25px;
+        height: 27px;
+    }
+
+    .profile-action {
+        width: 72px;
+        min-height: 43px;
+        font-size: 12px;
+    }
+
+    .main-container {
+        width: 94%;
+        margin: 25px auto 40px;
+    }
+
+    .breadcrumbs {
+        font-size: 12px;
+        margin-bottom: 15px;
+    }
+
+    .product-card {
+        padding: 15px;
+        gap: 25px;
+    }
+
+    .product-image {
+        height: 280px;
+    }
+
+    .product-info h1 {
+        font-size: 26px;
+    }
+
+    .product-description {
+        font-size: 14px;
+    }
+
+    .price {
+        font-size: 30px;
+    }
+
+    .product-buttons {
+        width: 100%;
+        gap: 10px;
+    }
+
+    .add-button {
+        flex: 1;
+        font-size: 14px;
+        padding: 12px 15px;
+    }
+
+    .pdf-button {
+        width: 48px;
+        height: 48px;
+    }
+
+    .specifications-section {
+        padding: 20px 15px;
+        margin-top: 25px;
+    }
+
+    .specifications-section h2 {
+        font-size: 24px;
+    }
+
+    .spec-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 14px 0;
+    }
+
+    .spec-label,
+    .spec-value {
+        font-size: 14px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .toast {
+        left: 15px;
+        right: 15px;
+        bottom: 15px;
+        text-align: center;
+    }
+}

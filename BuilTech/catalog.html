@@ -1,0 +1,959 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Каталог — BuildTech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style/catalog.css">
+</head>
+<body>
+
+<!-- ВЕРХНЯЯ ШАПКА -->
+<header class="top-header">
+    <div class="header-left">
+        <a href="index.html" class="logo">BUILDTECH</a>
+        <span class="header-description">Поставка строительного оборудования</span>
+    </div>
+    <div class="header-right">
+        <div class="phone">
+            <svg viewBox="0 0 28 28"><path d="M4 6 Q4 20 18 20 L22 16 Q22 14 20 12 Q18 10 16 12 L14 14 Q10 12 8 8 L10 6 Q12 4 10 2 Q8 0 6 4 Z" class="phone-icon"/></svg>
+            <a href="tel:88005553535">8 (800) 555-35-35</a>
+        </div>
+        <!-- Бургер (скрыт на ПК) -->
+        <button class="burger-menu" id="burger-btn" aria-label="Меню">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</header>
+
+<!-- НАВИГАЦИЯ -->
+<nav class="navigation">
+    <!-- Выпадающий список ссылок -->
+    <div class="nav-links" id="nav-links">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="index.html#about">О компании</a>
+        <a href="index.html#delivery">Доставка</a>
+        <a href="index.html#contacts">Контакты</a>
+    </div>
+
+    <!-- Кнопки -->
+    <div class="nav-actions">
+        <a class="nav-action search-action" id="search-button" href="#">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+            <span>Поиск</span>
+        </a>
+        <a class="nav-action request-action" href="request-list.html">
+            <svg viewBox="0 0 24 28"><path d="M6 3 H14 L19 8 V24 H6 Z" class="request-document"/><path d="M14 3 V8 H19" class="request-document"/><path d="M9 16 L11.5 18.5 L16 13.5" class="request-check"/></svg>
+            <span>Запрос</span>
+        </a>
+        <a class="nav-action nav-profile" href="login.html" id="nav-profile-link">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="4"/><path d="M5 20 Q12 14 19 20"/></svg>
+            <span>Профиль</span>
+        </a>
+    </div>
+
+    <!-- Окно поиска -->
+    <div class="search-box" id="search-box">
+        <input type="text" id="search-input" placeholder="Введите название товара...">
+        <button type="button" id="search-submit">Найти</button>
+    </div>
+</nav>
+
+
+<main class="catalog">
+    <h1>Каталог оборудования</h1>
+
+    <div class="toolbar">
+        <input id="search" placeholder="Поиск по товарам...">
+        <select id="sort">
+            <option value="popular">По популярности</option>
+            <option value="asc">Сначала дешевле</option>
+            <option value="desc">Сначала дороже</option>
+            <option value="name">По названию</option>
+        </select>
+    </div>
+
+    <div class="catalog-layout">
+        <aside class="filters">
+            <h2>Фильтры</h2>
+
+            <label>Категория
+                <select id="category">
+                    <option value="">Все категории</option>
+                </select>
+            </label>
+
+            <label>Наличие
+                <select id="availability">
+                    <option value="">Любое</option>
+                    <option value="В наличии">В наличии</option>
+                    <option value="Под заказ">Под заказ</option>
+                </select>
+            </label>
+
+            <label>Цена от
+                <input id="min-price" type="number" min="0" placeholder="0">
+            </label>
+
+            <label>Цена до
+                <input id="max-price" type="number" min="0" placeholder="Без ограничения">
+            </label>
+
+            <button id="reset">Сбросить фильтры</button>
+        </aside>
+
+        <section class="results">
+            <div class="result-top">
+                Найдено товаров: <strong id="count">0</strong>
+            </div>
+
+            <div id="grid" class="grid"></div>
+
+            <div id="empty" class="empty" hidden>
+                Товары не найдены.
+            </div>
+
+            <div id="pagination" class="pagination"></div>
+        </section>
+    </div>
+</main>
+
+
+<!-- ПОДВАЛ -->
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="footer-content">
+
+            <div class="footer-column">
+
+                <div class="footer-logo">
+                    BuildTech
+                </div>
+
+                <p>
+                    Поставка оборудования
+                    для строительных предприятий.
+                </p>
+
+                <div class="copyright">
+                    © 2026 BuildTech. Все права защищены.
+                </div>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Каталог</h3>
+
+                <a href="catalog.html?category=Спецтехника">
+                    Спецтехника
+                </a>
+
+                <a href="catalog.html?category=Инструменты">
+                    Инструменты
+                </a>
+
+                <a href="catalog.html?category=Комплектующие">
+                    Комплектующие
+                </a>
+
+                <a href="catalog.html?category=Оснастка">
+                    Оснастка
+                </a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Компания</h3>
+
+                <a href="index.html#about">О нас</a>
+
+                <a href="index.html#delivery">Доставка</a>
+
+                <a href="index.html#contacts">Контакты</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Телефон</h3>
+
+                <a href="tel:88005553535" class="footer-phone">
+                    +7 (800) 555-35-35
+                </a>
+
+                <a href="index.html#request">
+                    Оставить заявку
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<div id="toast" class="toast"></div>
+
+<script>
+const PRODUCTS = [
+    {
+        id:"BT-2048", name:"Строительный кран", price:850000,
+        image:"crane.jpg", category:"Спецтехника",
+        brand:"BuildTech", type:"Электрическое",
+        power:"Более 10 кВт", usage:"Строительство",
+        weight:"Более 200 кг", warranty:"24 месяца",
+        condition:"Новое", availability:"В наличии",
+        description:"Строительный кран предназначен для подъёма и перемещения строительных материалов и грузов."
+    },
+    {
+        id:"BT-1050", name:"Бетономешалка", price:45000,
+        image:"mixer.jpg", category:"Бетонное оборудование",
+        brand:"Zitrek", type:"Электрическое",
+        power:"До 5 кВт", usage:"Строительство",
+        weight:"50–200 кг", warranty:"12 месяцев",
+        condition:"Новое", availability:"В наличии",
+        description:"Бетономешалка для приготовления бетонных и строительных растворов."
+    },
+    {
+        id:"BT-3080", name:"Виброплита", price:72000,
+        image:"plate.jpg", category:"Дорожная техника",
+        brand:"Wacker Neuson", type:"Бензиновое",
+        power:"5–10 кВт", usage:"Дорожные работы",
+        weight:"50–200 кг", warranty:"24 месяца",
+        condition:"Новое", availability:"В наличии",
+        description:"Виброплита для уплотнения грунта, песка и щебня."
+    },
+    {
+        id:"BT-4012", name:"Бензогенератор", price:58000,
+        image:"generator.jpg", category:"Спецтехника",
+        brand:"Denzel", type:"Бензиновое",
+        power:"5–10 кВт", usage:"Строительство",
+        weight:"50–200 кг", warranty:"12 месяцев",
+        condition:"Новое", availability:"Под заказ",
+        description:"Бензогенератор для автономного электроснабжения строительных объектов."
+    },
+    {
+        id:"BT-5021", name:"Перфоратор", price:12500,
+        image:"perforator.jpg", category:"Инструменты",
+        brand:"Bosch", type:"Электрическое",
+        power:"До 5 кВт", usage:"Ремонт",
+        weight:"До 50 кг", warranty:"24 месяца",
+        condition:"Новое", availability:"В наличии",
+        description:"Перфоратор для сверления и монтажных работ."
+    },
+    {
+        id:"BT-6025", name:"Строительный компрессор", price:96000,
+        image:"compressor.jpg", category:"Комплектующие",
+        brand:"Zitrek", type:"Дизельное",
+        power:"Более 10 кВт", usage:"Производство",
+        weight:"Более 200 кг", warranty:"36 месяцев",
+        condition:"Новое", availability:"Под заказ",
+        description:"Компрессор для подачи сжатого воздуха и работы с пневматическим оборудованием."
+    },
+    {
+        id:"BT-7030", name:"Шлифовальная машина", price:18000,
+        image:"grinder.jpg", category:"Инструменты",
+        brand:"Bosch", type:"Электрическое",
+        power:"До 5 кВт", usage:"Ремонт",
+        weight:"До 50 кг", warranty:"12 месяцев",
+        condition:"Новое", availability:"В наличии",
+        description:"Шлифовальная машина для обработки строительных поверхностей."
+    },
+    {
+        id:"BT-8040", name:"Отбойный молоток", price:26500,
+        image:"jackhammer.jpg", category:"Инструменты",
+        brand:"Denzel", type:"Электрическое",
+        power:"5–10 кВт", usage:"Строительство",
+        weight:"До 50 кг", warranty:"24 месяца",
+        condition:"Новое", availability:"В наличии",
+        description:"Отбойный молоток для демонтажных работ."
+    },
+    {
+        id:"BT-9050", name:"Лебёдка строительная", price:39000,
+        image:"winch.jpg", category:"Подъемное оборудование",
+        brand:"BuildTech", type:"Электрическое",
+        power:"5–10 кВт", usage:"Строительство",
+        weight:"50–200 кг", warranty:"24 месяца",
+        condition:"Новое", availability:"Под заказ",
+        description:"Лебёдка для подъёма строительных материалов."
+    },
+    {
+        id:"BT-1060", name:"Растворонасос", price:110000,
+        image:"mortar-pump.jpg", category:"Бетонное оборудование",
+        brand:"BuildTech", type:"Дизельное",
+        power:"Более 10 кВт", usage:"Строительство",
+        weight:"Более 200 кг", warranty:"36 месяцев",
+        condition:"Новое", availability:"Под заказ",
+        description:"Оборудование для подачи строительных растворов."
+    },
+    {
+        id:"BT-1070", name:"Электрическая дрель", price:8500,
+        image:"drill.jpg", category:"Инструменты",
+        brand:"Bosch", type:"Электрическое",
+        power:"До 5 кВт", usage:"Ремонт",
+        weight:"До 50 кг", warranty:"12 месяцев",
+        condition:"Новое", availability:"В наличии",
+        description:"Электрическая дрель для монтажных и ремонтных работ."
+    },
+    {
+        id:"BT-1080", name:"Ударная дрель", price:11000,
+        image:"impact-drill.jpg", category:"Инструменты",
+        brand:"Bosch", type:"Электрическое",
+        power:"До 5 кВт", usage:"Ремонт",
+        weight:"До 50 кг", warranty:"24 месяца",
+        condition:"Новое", availability:"В наличии",
+        description:"Ударная дрель для сверления различных строительных материалов."
+    },
+    {
+        id:"BT-1090", name:"Циркулярная пила", price:16000,
+        image:"saw.jpg", category:"Инструменты",
+        brand:"Denzel", type:"Электрическое",
+        power:"5–10 кВт", usage:"Строительство",
+        weight:"До 50 кг", warranty:"12 месяцев",
+        condition:"Новое", availability:"В наличии",
+        description:"Циркулярная пила для распила строительных материалов."
+    },
+    {
+        id:"BT-1100", name:"Торцовочная пила", price:24500,
+        image:"miter-saw.jpg", category:"Инструменты",
+        brand:"Bosch", type:"Электрическое",
+        power:"5–10 кВт", usage:"Производство",
+        weight:"50–200 кг", warranty:"24 месяца",
+        condition:"Новое", availability:"Под заказ",
+        description:"Торцовочная пила для точного реза материалов."
+    },
+    {
+        id:"BT-1110", name:"Строительный пылесос", price:19000,
+        image:"vacuum.jpg", category:"Комплектующие",
+        brand:"BuildTech", type:"Электрическое",
+        power:"До 5 кВт", usage:"Ремонт",
+        weight:"До 50 кг", warranty:"12 месяцев",
+        condition:"Новое", availability:"В наличии",
+        description:"Пылесос для уборки строительной пыли и мусора."
+    },
+    {
+        id:"BT-1120", name:"Тепловая пушка", price:22000,
+        image:"heater.jpg", category:"Спецтехника",
+        brand:"Denzel", type:"Электрическое",
+        power:"5–10 кВт", usage:"Строительство",
+        weight:"50–200 кг", warranty:"24 месяца",
+        condition:"Новое", availability:"В наличии",
+        description:"Тепловая пушка для обогрева строительных помещений."
+    },
+    {
+        id:"BT-1130", name:"Сварочный аппарат", price:17500,
+        image:"welding.jpg", category:"Инструменты",
+        brand:"Denzel", type:"Электрическое",
+        power:"5–10 кВт", usage:"Производство",
+        weight:"До 50 кг", warranty:"12 месяцев",
+        condition:"Новое", availability:"В наличии",
+        description:"Сварочный аппарат для сварочных и монтажных работ."
+    },
+    {
+        id:"BT-1140", name:"Плиткорез", price:12500,
+        image:"tile-cutter.jpg", category:"Инструменты",
+        brand:"BuildTech", type:"Электрическое",
+        power:"До 5 кВт", usage:"Ремонт",
+        weight:"До 50 кг", warranty:"24 месяца",
+        condition:"Новое", availability:"В наличии",
+        description:"Плиткорез для обработки плитки."
+    },
+    {
+        id:"BT-1150", name:"Лазерный нивелир", price:9500,
+        image:"laser.jpg", category:"Инструменты",
+        brand:"Bosch", type:"Электрическое",
+        power:"До 5 кВт", usage:"Строительство",
+        weight:"До 50 кг", warranty:"12 месяцев",
+        condition:"Новое", availability:"В наличии",
+        description:"Лазерный нивелир для точной разметки."
+    },
+    {
+        id:"BT-1160", name:"Ручной штабелер", price:48000,
+        image:"stacker.jpg", category:"Подъемное оборудование",
+        brand:"BuildTech", type:"Механическое",
+        power:"До 5 кВт", usage:"Производство",
+        weight:"Более 200 кг", warranty:"24 месяца",
+        condition:"Новое", availability:"Под заказ",
+        description:"Штабелер для перемещения грузов."
+    },
+    {
+        id:"BT-1170", name:"Подъёмник строительный", price:135000,
+        image:"lift.jpg", category:"Подъемное оборудование",
+        brand:"BuildTech", type:"Электрическое",
+        power:"Более 10 кВт", usage:"Строительство",
+        weight:"Более 200 кг", warranty:"36 месяцев",
+        condition:"Новое", availability:"Под заказ",
+        description:"Подъёмник для строительных работ."
+    },
+    {
+        id:"BT-1180", name:"Мотопомпа", price:27000,
+        image:"pump.jpg", category:"Спецтехника",
+        brand:"Denzel", type:"Бензиновое",
+        power:"5–10 кВт", usage:"Строительство",
+        weight:"50–200 кг", warranty:"12 месяцев",
+        condition:"Новое", availability:"В наличии",
+        description:"Мотопомпа для перекачивания воды."
+    },
+    {
+        id:"BT-1190", name:"Трамбовка", price:64000,
+        image:"breaker.jpg", category:"Дорожная техника",
+        brand:"Wacker Neuson", type:"Бензиновое",
+        power:"5–10 кВт", usage:"Дорожные работы",
+        weight:"50–200 кг", warranty:"24 месяца",
+        condition:"Новое", availability:"В наличии",
+        description:"Трамбовка для уплотнения грунта."
+    },
+    {
+        id:"BT-1200", name:"Электрическая таль", price:42000,
+        image:"hoist.jpg", category:"Подъемное оборудование",
+        brand:"BuildTech", type:"Электрическое",
+        power:"5–10 кВт", usage:"Производство",
+        weight:"50–200 кг", warranty:"24 месяца",
+        condition:"Новое", availability:"Под заказ",
+        description:"Электрическая таль для подъёма грузов."
+    },
+    {
+        id:"BT-1210", name:"Строительные леса", price:35000,
+        image:"scaffold.jpg", category:"Спецтехника",
+        brand:"BuildTech", type:"Механическое",
+        power:"До 5 кВт", usage:"Строительство",
+        weight:"Более 200 кг", warranty:"12 месяцев",
+        condition:"Новое", availability:"В наличии",
+        description:"Строительные леса для высотных работ."
+    },
+    {
+        id:"BT-1220", name:"Промышленный вентилятор", price:14500,
+        image:"fan.jpg", category:"Комплектующие",
+        brand:"BuildTech", type:"Электрическое",
+        power:"До 5 кВт", usage:"Производство",
+        weight:"50–200 кг", warranty:"12 месяцев",
+        condition:"Новое", availability:"В наличии",
+        description:"Вентилятор для вентиляции рабочих помещений."
+    },
+    {
+        id:"BT-1230", name:"Пневмогайковёрт", price:13500,
+        image:"wrench.jpg", category:"Инструменты",
+        brand:"Denzel", type:"Механическое",
+        power:"До 5 кВт", usage:"Ремонт",
+        weight:"До 50 кг", warranty:"12 месяцев",
+        condition:"Новое", availability:"В наличии",
+        description:"Пневмогайковёрт для монтажных работ."
+    },
+    {
+        id:"BT-1240", name:"Шуруповёрт", price:7900,
+        image:"driver.jpg", category:"Инструменты",
+        brand:"Bosch", type:"Электрическое",
+        power:"До 5 кВт", usage:"Ремонт",
+        weight:"До 50 кг", warranty:"24 месяца",
+        condition:"Новое", availability:"В наличии",
+        description:"Шуруповёрт для сборки и крепежа."
+    },
+    {
+        id:"BT-1250", name:"Мобильный прожектор", price:11500,
+        image:"light.jpg", category:"Комплектующие",
+        brand:"BuildTech", type:"Электрическое",
+        power:"До 5 кВт", usage:"Строительство",
+        weight:"До 50 кг", warranty:"12 месяцев",
+        condition:"Новое", availability:"В наличии",
+        description:"Мобильный прожектор для освещения площадки."
+    },
+    {
+        id:"BT-1260", name:"Арматурогиб", price:56000,
+        image:"bender.jpg", category:"Спецтехника",
+        brand:"BuildTech", type:"Механическое",
+        power:"5–10 кВт", usage:"Строительство",
+        weight:"Более 200 кг", warranty:"24 месяца",
+        condition:"Новое", availability:"Под заказ",
+        description:"Станок для гибки арматуры."
+    },
+    {
+        id:"BT-1270", name:"Дорожный каток", price:320000,
+        image:"roller.jpg", category:"Дорожная техника",
+        brand:"Wacker Neuson", type:"Дизельное",
+        power:"Более 10 кВт", usage:"Дорожные работы",
+        weight:"Более 200 кг", warranty:"36 месяцев",
+        condition:"Новое", availability:"Под заказ",
+        description:"Каток для уплотнения дорожного покрытия."
+    }
+];
+function money(price) {
+    return new Intl.NumberFormat("ru-RU").format(price) + " ₽";
+}
+
+// Получение списка запроса
+function getRequest() {
+    try {
+        const items = JSON.parse(
+            localStorage.getItem("buildtechRequest") || "[]"
+        );
+
+        return Array.isArray(items) ? items : [];
+    } catch (e) {
+        return [];
+    }
+}
+
+// Сохранение списка запроса
+function saveRequest(items) {
+    try {
+        localStorage.setItem(
+            "buildtechRequest",
+            JSON.stringify(items)
+        );
+    } catch (e) {
+        console.error("Ошибка сохранения списка запроса:", e);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const grid = document.getElementById("grid");
+    const count = document.getElementById("count");
+    const pagination = document.getElementById("pagination");
+    const empty = document.getElementById("empty");
+
+    const search = document.getElementById("search");
+    const sort = document.getElementById("sort");
+    const category = document.getElementById("category");
+    const availability = document.getElementById("availability");
+    const min = document.getElementById("min-price");
+    const max = document.getElementById("max-price");
+    const reset = document.getElementById("reset");
+
+    let page = 1;
+    const perPage = 10;
+    let filtered = [];
+    let toastTimer;
+
+    // Заполнение фильтра категориями
+    if (category) {
+        [...new Set(PRODUCTS.map(p => p.category))]
+            .sort((a, b) => a.localeCompare(b, "ru"))
+            .forEach(c => {
+                category.add(new Option(c, c));
+            });
+    }
+
+    // Обновление счётчика списка запроса
+    function updateCount() {
+        const total = getRequest().reduce(
+            (sum, item) => sum + (Number(item.quantity) || 0),
+            0
+        );
+
+        const counter = document.getElementById("request-count");
+
+        if (counter) {
+            counter.textContent = total;
+        }
+    }
+
+    // Уведомление
+    function showToast(message) {
+        const toast = document.getElementById("toast");
+
+        if (!toast) return;
+
+        toast.textContent = message;
+        toast.classList.add("show");
+
+        clearTimeout(toastTimer);
+
+        toastTimer = setTimeout(() => {
+            toast.classList.remove("show");
+        }, 2200);
+    }
+
+    // Добавление товара в список запроса
+    function addToRequest(p) {
+        let items = getRequest();
+
+        const existing = items.find(item => item.id === p.id);
+
+        if (existing) {
+            existing.quantity = (Number(existing.quantity) || 0) + 1;
+        } else {
+            items.push({
+                id: p.id,
+                name: p.name,
+                price: p.price,
+                quantity: 1
+            });
+        }
+
+        saveRequest(items);
+        updateCount();
+
+        showToast("Товар добавлен в список запроса");
+    }
+
+    // Отображение каталога
+    function render() {
+
+        if (!grid || !count || !pagination || !search || !sort) {
+            return;
+        }
+
+        const q = search.value.trim().toLowerCase();
+
+        // Фильтрация товаров
+        filtered = PRODUCTS.filter(p => {
+
+            const text = (
+                p.name + " " +
+                p.id + " " +
+                p.category + " " +
+                p.brand
+            ).toLowerCase();
+
+            const matchesSearch = text.includes(q);
+
+            const matchesCategory =
+                !category || !category.value ||
+                p.category === category.value;
+
+            const matchesAvailability =
+                !availability || !availability.value ||
+                p.availability === availability.value;
+
+            const minPrice = min && min.value !== ""
+                ? Number(min.value)
+                : 0;
+
+            const maxPrice = max && max.value !== ""
+                ? Number(max.value)
+                : Infinity;
+
+            const matchesPrice =
+                p.price >= minPrice &&
+                p.price <= maxPrice;
+
+            return matchesSearch &&
+
+
+matchesCategory &&
+                   matchesAvailability &&
+                   matchesPrice;
+        });
+
+        // Сортировка
+        if (sort.value === "asc") {
+            filtered.sort((a, b) => a.price - b.price);
+        }
+
+        if (sort.value === "desc") {
+            filtered.sort((a, b) => b.price - a.price);
+        }
+
+        if (sort.value === "name") {
+            filtered.sort((a, b) =>
+                a.name.localeCompare(b.name, "ru")
+            );
+        }
+
+        // Количество найденных товаров
+        count.textContent = filtered.length;
+
+        // Пагинация
+        const pages = Math.max(
+            1,
+            Math.ceil(filtered.length / perPage)
+        );
+
+        page = Math.max(1, Math.min(page, pages));
+
+        // Очистка каталога
+        grid.innerHTML = "";
+
+        if (empty) {
+            empty.hidden = filtered.length > 0;
+        }
+
+        // Товары текущей страницы
+        const pageProducts = filtered.slice(
+            (page - 1) * perPage,
+            page * perPage
+        );
+
+        pageProducts.forEach(p => {
+
+            const card = document.createElement("article");
+            card.className = "product-card";
+
+            card.innerHTML = `
+                <div class="photo">
+                    <img src="images/${p.image}" alt="${p.name}">
+                </div>
+
+                <div class="card-info">
+                    <small>${p.category}</small>
+
+                    <h3>${p.name}</h3>
+
+                    <p class="sku">
+                        Артикул: ${p.id}
+                    </p>
+
+                    <strong class="price">
+                        ${money(p.price)}
+                    </strong>
+
+                    <span class="status">
+                        ${p.availability}
+                    </span>
+
+                    <div class="card-buttons">
+                        <button class="details" type="button">
+                            Подробнее
+                        </button>
+
+                        <button class="add" type="button" aria-label="Добавить в список запроса">
+                            +
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            // Обработка отсутствующей картинки
+            const img = card.querySelector("img");
+
+            img.onerror = function () {
+                this.style.display = "none";
+
+                this.parentElement.innerHTML = `
+                    <span class="image-placeholder">
+                        Изображение скоро появится
+                    </span>
+                `;
+            };
+
+            // Переход на страницу товара
+            function openProduct() {
+                location.href =
+                    "product.html?id=" +
+                    encodeURIComponent(p.id);
+            }
+
+            card.querySelector("h3").onclick = openProduct;
+            card.querySelector(".photo").onclick = openProduct;
+            card.querySelector(".details").onclick = openProduct;
+
+            // Добавление в список запроса
+            card.querySelector(".add").onclick = function (e) {
+                e.stopPropagation();
+                addToRequest(p);
+            };
+
+            grid.appendChild(card);
+        });
+
+        // Создание пагинации
+        pagination.innerHTML = "";
+
+        if (pages > 1) {
+
+            for (let n = 1; n <= pages; n++) {
+
+                const button = document.createElement("button");
+
+                button.textContent = n;
+                button.className = n === page ? "selected" : "";
+
+                button.onclick = function () {
+                    page = n;
+                    render();
+
+                    window.scrollTo({
+                        top: 0,
+                        behavior: "smooth"
+                    });
+                };
+
+                pagination.appendChild(button);
+            }
+
+            // Кнопка следующей страницы
+            if (page < pages) {
+
+                const next = document.createElement("button");
+
+                next.textContent = "→";
+
+
+next.onclick = function () {
+                    page++;
+                    render();
+
+                    window.scrollTo({
+                        top: 0,
+                        behavior: "smooth"
+                    });
+                };
+
+                pagination.appendChild(next);
+            }
+        }
+    }
+
+    // Поиск, сортировка и фильтры
+    [search, sort, category, availability, min, max]
+        .filter(Boolean)
+        .forEach(el => {
+
+            el.addEventListener("input", function () {
+                page = 1;
+                render();
+            });
+
+            el.addEventListener("change", function () {
+                page = 1;
+                render();
+            });
+        });
+
+    // Сброс фильтров
+    if (reset) {
+        reset.onclick = function () {
+
+            search.value = "";
+
+            if (category) category.value = "";
+            if (availability) availability.value = "";
+            if (min) min.value = "";
+            if (max) max.value = "";
+
+            sort.value = "popular";
+
+            page = 1;
+            render();
+        };
+    }
+
+    // Поиск в шапке
+    const searchButton = document.getElementById("search-button");
+    const searchBox = document.getElementById("search-box");
+    const searchInput = document.getElementById("search-input");
+    const searchSubmit = document.getElementById("search-submit");
+
+    if (searchButton && searchBox && searchInput) {
+
+        searchButton.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            searchBox.classList.toggle("active");
+
+            if (searchBox.classList.contains("active")) {
+                searchInput.focus();
+            }
+        });
+
+        function searchProduct() {
+
+            const value = searchInput.value.trim();
+
+            if (!value) {
+                showToast("Введите название товара");
+                searchInput.focus();
+                return;
+            }
+
+            search.value = value;
+            page = 1;
+            render();
+
+            searchBox.classList.remove("active");
+        }
+
+        if (searchSubmit) {
+            searchSubmit.addEventListener("click", searchProduct);
+        }
+
+        searchInput.addEventListener("keydown", function (e) {
+
+            if (e.key === "Enter") {
+                e.preventDefault();
+                searchProduct();
+            }
+
+            if (e.key === "Escape") {
+                searchBox.classList.remove("active");
+            }
+        });
+
+        // Закрытие поиска при клике вне него
+        document.addEventListener("click", function (e) {
+
+            if (
+                !searchBox.contains(e.target) &&
+                !searchButton.contains(e.target)
+            ) {
+                searchBox.classList.remove("active");
+            }
+        });
+    }
+
+    // Ссылка на профиль
+    const profileLink = document.getElementById("nav-profile-link");
+
+    if (profileLink) {
+        if (localStorage.getItem("isLoggedIn") === "true") {
+            profileLink.href = "profile.html";
+        } else {
+            profileLink.href = "login.html";
+        }
+    }
+
+    // Получение параметров из URL
+    const params = new URLSearchParams(location.search);
+
+    if (params.has("search")) {
+        search.value = params.get("search");
+    }
+
+    if (params.has("category") && category) {
+        category.value = params.get("category");
+    }
+
+    // Начальная загрузка
+    updateCount();
+    render();
+
+});
+</script>
+<script>
+    // РАБОТА БУРГЕР-МЕНЮ
+    document.addEventListener('DOMContentLoaded', function() {
+        const burgerBtn = document.getElementById('burger-btn');
+        const navLinks = document.getElementById('nav-links');
+        
+        if (burgerBtn && navLinks) {
+            burgerBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                burgerBtn.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+
+            // Закрываем меню при клике на ссылку
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    burgerBtn.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+        }
+    });
+</script>
+</body>
+</html>

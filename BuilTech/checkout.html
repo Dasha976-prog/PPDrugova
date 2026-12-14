@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформление заявки — BuildTech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style/style.css">
+    <style>
+        .checkout-page { max-width: 1320px; margin: 20px auto 50px; padding: 0 28px; }
+        .page-title { font-family: 'Oswald', sans-serif; font-size: 32px; margin-bottom: 10px; font-weight: 600; }
+        .page-subtitle { font-size: 13px; color: #888; margin-bottom: 30px; }
+
+        .checkout-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        
+        .checkout-card { background: #F5F5F5; border-radius: 8px; padding: 25px; }
+        .checkout-card h2 { font-size: 20px; margin-bottom: 20px; font-weight: 700; }
+        
+        .order-item { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 10px; color: #333; }
+        .order-total { font-family: 'Oswald', sans-serif; font-size: 24px; font-weight: 700; color: #F26522; margin-top: 20px; border-top: 1px solid #DDD; padding-top: 15px; }
+        
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 12px; color: #666; margin-bottom: 5px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #CCC; border-radius: 4px; font-family: inherit; font-size: 14px; outline: none; }
+        .form-group input:focus, .form-group textarea:focus { border-color: #F26522; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        
+        .btn-submit { width: 100%; background: #F26522; color: #fff; border: none; padding: 15px; border-radius: 4px; font-size: 15px; font-weight: 700; cursor: pointer; transition: 0.2s; margin-top: 10px; }
+        .btn-submit:hover { background: #D9531E; }
+
+        .close-btn { position: absolute; top: 20px; right: 30px; font-size: 24px; cursor: pointer; color: #888; display: none; }
+
+        @media (max-width: 768px) {
+            .checkout-layout { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<!-- ШАПКА -->
+<header class="top-header">
+    <div class="header-left">
+        <a href="index.html" class="logo">BUILDTECH</a>
+        <span class="header-description">Поставка строительного оборудования</span>
+    </div>
+    <div class="header-right">
+        <div class="phone">
+            <svg viewBox="0 0 28 28"><path d="M4 6 Q4 20 18 20 L22 16 Q22 14 20 12 Q18 10 16 12 L14 14 Q10 12 8 8 L10 6 Q12 4 10 2 Q8 0 6 4 Z" class="phone-icon"/></svg>
+            <a href="tel:88005553535">8 (800) 555-35-35</a>
+        </div>
+        <!-- Бургер для мобильных -->
+        <button class="burger-menu" id="burger-btn" aria-label="Меню">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</header>
+
+<!-- НАВИГАЦИЯ -->
+<nav class="navigation">
+    <div class="nav-links" id="nav-links">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="index.html#about">О компании</a>
+        <a href="index.html#delivery">Доставка</a>
+        <a href="index.html#contacts">Контакты</a>
+    </div>
+    <div class="nav-actions">
+        <!-- Поиск -->
+        <a class="nav-action search-action" id="search-button" href="#">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+            <span>Поиск</span>
+        </a>
+        <!-- Запрос -->
+        <a class="nav-action request-action" href="request-list.html">
+            <svg viewBox="0 0 24 28"><path d="M6 3 H14 L19 8 V24 H6 Z" class="request-document"/><path d="M14 3 V8 H19" class="request-document"/><path d="M9 16 L11.5 18.5 L16 13.5" class="request-check"/></svg>
+            <span>Запрос</span>
+        </a>
+        <!-- Профиль -->
+        <a class="nav-action nav-profile" href="login.html" id="nav-profile-link">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="4"/><path d="M5 20 Q12 14 19 20"/></svg>
+            <span>Профиль</span>
+        </a>
+    </div>
+    <!-- Окно поиска -->
+    <div class="search-box" id="search-box">
+        <input type="text" id="search-input" placeholder="Введите название товара...">
+        <button type="button" id="search-submit">Найти</button>
+    </div>
+</nav>
+
+<!-- КОНТЕНТ -->
+<main class="checkout-page">
+    <div style="position: relative;">
+        <h1 class="page-title">Оформление заявки</h1>
+        <a href="request-list.html" class="close-btn" style="display: block; text-decoration: none;">✕</a>
+    </div>
+    <p class="page-subtitle">Проверьте товары и заполните контактные данные</p>
+
+    <div class="checkout-layout">
+        <!-- Левая колонка: Заказ -->
+        <div class="checkout-card">
+            <h2>Ваш заказ</h2>
+            <div id="order-items">
+                <!-- Сюда рендерится список -->
+            </div>
+            <div class="order-total" id="order-total">Итого: 0 ₽</div>
+        </div>
+
+        <!-- Правая колонка: Форма -->
+        <div class="checkout-card">
+            <h2>Контактные данные</h2>
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label>ФИО</label>
+                    <input type="text" placeholder="Иванов Иван Иванович" required>
+                </div>
+                <div class="form-group">
+                    <label>Название компании</label>
+                    <input type="text" placeholder="ООО «СтройКомплект»" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Телефон</label>
+                        <input type="tel" placeholder="+7 (___) ___-__-__" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Электронная почта</label>
+                        <input type="email" placeholder="example@mail.ru" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Адрес доставки *</label>
+                    <input type="text" placeholder="Город, улица, дом" required>
+                </div>
+                <div class="form-group">
+                    <label>Комментарий к заявке</label>
+                    <textarea rows="4" placeholder="Укажите дополнительную информацию..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">ОТПРАВИТЬ ЗАЯВКУ</button>
+            </form>
+        </div>
+    </div>
+</main>
+
+<!-- ПОДВАЛ -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <div class="footer-logo">BuildTech</div>
+                <p>Поставка оборудования для строительных предприятий.</p>
+                <div class="copyright">© 2026 BuildTech. Все права защищены.</div>
+            </div>
+            <div class="footer-column">
+                <h3>Каталог</h3>
+                <a href="catalog.html">Спецтехника</a>
+                <a href="catalog.html">Оснастка</a>
+                <a href="catalog.html">Инструменты</a>
+            </div>
+            <div class="footer-column">
+                <h3>Компания</h3>
+                <a href="index.html#about">О нас</a>
+                <a href="index.html#contacts">Контакты</a>
+            </div>
+            <div class="footer-column">
+                <h3>Телефон</h3>
+                <a href="tel:88005553535" class="footer-phone">+7 (800) 555-35-35</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.getElementById('nav-profile-link').href = localStorage.getItem('isLoggedIn') === 'true' ? 'profile.html' : 'login.html';
+
+    const requestList = JSON.parse(localStorage.getItem('requestList')) || [];
+    const orderItemsContainer = document.getElementById('order-items');
+    const orderTotalEl = document.getElementById('order-total');
+    let totalSum = 0;
+
+    // Если список пуст, перекидываем обратно
+    if (requestList.length === 0) {
+        window.location.href = 'request-list.html';
+    }
+
+    // Рендер списка заказа
+    requestList.forEach(item => {
+        const itemTotal = item.price * item.qty;
+        totalSum += itemTotal;
+        
+        const div = document.createElement('div');
+        div.className = 'order-item';
+        div.innerHTML = `
+            <span>${item.name} — ${item.qty} шт.</span>
+            <span>${itemTotal.toLocaleString('ru-RU')} ₽</span>
+        `;
+        orderItemsContainer.appendChild(div);
+    });
+
+    orderTotalEl.textContent = `Итого: ${totalSum.toLocaleString('ru-RU')} ₽`;
+
+    // Обработка отправки формы
+    document.getElementById('checkout-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Очищаем список запроса
+        localStorage.removeItem('requestList');
+        
+        // Показываем уведомление об успехе и редиректим
+        alert('Ваша заявка успешно отправлена! Менеджер свяжется с вами в ближайшее время.');
+        window.location.href = 'index.html';
+    });
+</script>
+<script>
+    // РАБОТА БУРГЕР-МЕНЮ
+    document.addEventListener('DOMContentLoaded', function() {
+        const burgerBtn = document.getElementById('burger-btn');
+        const navLinks = document.getElementById('nav-links');
+        
+        if (burgerBtn && navLinks) {
+            burgerBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                burgerBtn.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+
+            // Закрываем меню при клике на ссылку
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    burgerBtn.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+        }
+    });
+</script>
+</body>
+</html>

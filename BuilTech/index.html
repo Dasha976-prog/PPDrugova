@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildTech — Строительное оборудование</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+<header class="top-header">
+    <div class="header-left">
+        <a href="index.html" class="logo">BUILDTECH</a>
+        <span class="header-description">Поставка строительного оборудования</span>
+    </div>
+    
+    <div class="header-right">
+        <div class="phone">
+            <svg viewBox="0 0 28 28"><path d="M4 6 Q4 20 18 20 L22 16 Q22 14 20 12 Q18 10 16 12 L14 14 Q10 12 8 8 L10 6 Q12 4 10 2 Q8 0 6 4 Z" class="phone-icon"/></svg>
+            <a href="tel:88005553535">8 (800) 555-35-35</a>
+        </div>
+        
+        <!-- Кнопка Бургер -->
+        <button class="burger-menu" id="burger-btn" aria-label="Открыть меню">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</header>
+
+<nav class="navigation">
+    <!-- Выпадающий список ссылок -->
+    <div class="nav-links" id="nav-links">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="index.html#about">О компании</a>
+        <a href="index.html#delivery">Доставка</a>
+        <a href="index.html#contacts">Контакты</a>
+    </div>
+
+    <!-- Остальные действия (остаются на месте) -->
+    <div class="nav-actions">
+        <a class="nav-action search-action" id="search-button" href="#">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+            <span>Поиск</span>
+        </a>
+        <a class="nav-action request-action" href="request-list.html">
+            <svg viewBox="0 0 24 28"><path d="M6 3 H14 L19 8 V24 H6 Z" class="request-document"/><path d="M14 3 V8 H19" class="request-document"/><path d="M9 16 L11.5 18.5 L16 13.5" class="request-check"/></svg>
+            <span>Запрос</span>
+        </a>
+        <a class="nav-action nav-profile" href="login.html" id="nav-profile-link">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="4"/><path d="M5 20 Q12 14 19 20"/></svg>
+            <span>Профиль</span>
+        </a>
+    </div>
+
+    <!-- Окно поиска -->
+    <div class="search-box" id="search-box">
+        <input type="text" id="search-input" placeholder="Введите название товара...">
+        <button type="button" id="search-submit">Найти</button>
+    </div>
+</nav>
+<!-- =================================
+     ГЛАВНАЯ
+================================= -->
+
+<main>
+
+<section class="container" id="home">
+
+    <div class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                ОБОРУДОВАНИЕ
+
+                <span>ДЛЯ СТРОИТЕЛЬСТВА</span>
+            </h1>
+
+            <p>
+                Надёжные решения для профессионалов
+            </p>
+
+            <p class="hero-subtitle">
+                Широкий ассортимент техники и комплектующих
+            </p>
+
+            <a href="catalog.html" class="main-button">
+                Перейти в каталог →
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img src="images/hero.jpg"
+                 alt="Строительная техника">
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =================================
+     ПОПУЛЯРНЫЕ КАТЕГОРИИ
+================================= -->
+
+<section class="container section" id="catalog">
+
+    <h2 class="section-title">
+        Популярные категории
+    </h2>
+
+    <div class="category-grid">
+
+        <a href="catalog.html?category=Спецтехника"
+           class="category-card">
+
+            <div class="category-icon">⚙</div>
+
+            <div class="category-info">
+
+                <h3>Спецтехника</h3>
+
+                <span>Перейти →</span>
+
+            </div>
+
+        </a>
+
+        <a href="catalog.html?category=Инструменты"
+           class="category-card">
+
+            <div class="category-icon">▤</div>
+
+            <div class="category-info">
+
+                <h3>Инструменты</h3>
+
+                <span>Перейти →</span>
+
+            </div>
+
+        </a>
+
+        <a href="catalog.html?category=Комплектующие"
+           class="category-card">
+
+            <div class="category-icon">⚒</div>
+
+            <div class="category-info">
+
+                <h3>Комплектующие</h3>
+
+                <span>Перейти →</span>
+
+            </div>
+
+        </a>
+
+        <a href="catalog.html?category=Оснастка"
+           class="category-card">
+
+            <div class="category-icon">▣</div>
+
+            <div class="category-info">
+
+                <h3>Оснастка</h3>
+
+                <span>Перейти →</span>
+
+            </div>
+
+        </a>
+
+    </div>
+
+    <div class="catalog-note">
+
+        <p>
+            Не нашли необходимое оборудование?
+
+            Оставьте заявку, и наши специалисты помогут
+            подобрать подходящую технику.
+        </p>
+
+        <a href="catalog.html" class="text-link">
+            Подобрать оборудование →
+        </a>
+
+    </div>
+
+</section>
+
+<!-- =================================
+     О КОМПАНИИ
+================================= -->
+
+<section class="about section" id="about">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            О компании BuildTech
+        </h2>
+
+        <div class="about-content">
+
+            <div class="about-main-text">
+
+                <h3>
+                    Надёжный партнёр в сфере строительного оборудования
+                </h3>
+
+                <p>
+                    BuildTech — компания, специализирующаяся на
+                    поставках строительного оборудования, техники,
+                    инструментов и комплектующих для профессионального
+                    использования.
+                </p>
+
+                <p>
+                    Наша главная задача — обеспечить строительные
+                    предприятия и частных специалистов качественным
+                    оборудованием, которое помогает выполнять работы
+                    эффективно, безопасно и в установленные сроки.
+                </p>
+
+                <p>
+                    В нашем ассортименте представлены различные
+                    категории строительной техники: от компактного
+                    оборудования для небольших объектов до
+                    специализированных машин для масштабных
+                    строительных проектов.
+                </p>
+
+                <p>
+                    Мы уделяем внимание качеству продукции,
+                    удобству оформления заказов и оперативной
+                    обработке обращений. Помогаем подобрать
+                    оборудование с учётом задач, условий эксплуатации
+                    и требований заказчика.
+                </p>
+
+                <p>
+                    BuildTech стремится выстраивать долгосрочные
+                    отношения с клиентами, предлагая понятный сервис,
+                    профессиональный подход и надёжные решения
+                    для строительства.
+                </p>
+
+            </div>
+
+            <div class="about-side">
+
+                <div class="about-number">
+
+                    <span>01</span>
+
+                    <h3>Качество</h3>
+
+                    <p>
+                        Внимание к надёжности и характеристикам
+                        оборудования.
+                    </p>
+
+                </div>
+
+                <div class="about-number">
+
+                    <span>02</span>
+
+                    <h3>Ассортимент</h3>
+
+                    <p>
+                        Различные категории техники и строительных
+                        инструментов.
+                    </p>
+
+                </div>
+
+                <div class="about-number">
+
+                    <span>03</span>
+
+                    <h3>Поддержка</h3>
+
+                    <p>
+                        Помощь в подборе оборудования и обработке
+                        заявок.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="advantages">
+
+            <div class="advantage">
+                <span>✓</span>
+                Проверенное оборудование
+            </div>
+
+            <div class="advantage">
+                <span>✓</span>
+                Гарантия качества
+            </div>
+
+            <div class="advantage">
+                <span>✓</span>
+                Быстрая обработка заявок
+            </div>
+
+            <div class="advantage">
+                <span>✓</span>
+                Профессиональный подход
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =================================
+     ДОСТАВКА
+================================= -->
+
+<section class="container section" id="delivery">
+
+    <h2 class="section-title">
+        Доставка оборудования
+    </h2>
+
+    <div class="delivery-content">
+
+        <div class="delivery-card">
+
+            <div class="delivery-icon">01</div>
+
+            <h3>Оформление заказа</h3>
+
+            <p>
+                Выберите необходимое оборудование
+                и оставьте заявку на сайте.
+            </p>
+
+        </div>
+
+        <div class="delivery-card">
+
+            <div class="delivery-icon">02</div>
+
+            <h3>Подтверждение</h3>
+
+            <p>
+                Специалист свяжется с вами для
+                уточнения деталей заказа.
+            </p>
+
+        </div>
+
+        <div class="delivery-card">
+
+            <div class="delivery-icon">03</div>
+
+            <h3>Организация доставки</h3>
+
+            <p>
+                Согласуем удобный способ и сроки
+                получения оборудования.
+            </p>
+
+        </div>
+
+        <div class="delivery-card">
+
+            <div class="delivery-icon">04</div>
+
+            <h3>Получение заказа</h3>
+
+            <p>
+                Вы получаете заказанное
+                оборудование.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="delivery-note">
+
+        <strong>Важно!</strong>
+
+        Стоимость и сроки доставки уточняются
+        при оформлении заказа.
+
+    </div>
+
+</section>
+
+<!-- =================================
+     ФОРМА ЗАЯВКИ
+================================= -->
+
+<section class="form-section" id="request">
+
+    <div class="container">
+
+        <div class="form-wrapper">
+
+            <div class="form-description">
+
+                <h2>Оставить заявку</h2>
+
+                <p>
+                    Заполните форму, чтобы получить консультацию
+                    или узнать подробности о строительном оборудовании.
+                </p>
+
+                <p>
+                    Наш специалист сможет связаться с вами
+                    для уточнения деталей запроса.
+                </p>
+
+            </div>
+
+            <form id="request-form">
+
+                <div class="form-group">
+
+                    <label for="request-name">
+                        Ваше имя *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="request-name"
+                        name="name"
+                        placeholder="Введите ваше имя"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="request-phone">
+                        Телефон *
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="request-phone"
+                        name="phone"
+                        placeholder="+7 (___) ___-__-__"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="request-product">
+                        Какое оборудование вас интересует?
+                    </label>
+
+                    <select id="request-product"
+                            name="product"
+                            required>
+
+                        <option value="">
+                            Выберите категорию
+                        </option>
+
+                        <option>Спецтехника</option>
+
+                        <option>Инструменты</option>
+
+                        <option>Комплектующие</option>
+
+                        <option>Оснастка</option>
+
+                        <option>Другое</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="request-message">
+                        Комментарий
+                    </label>
+
+                    <textarea
+                        id="request-message"
+                        name="message"
+                        placeholder="Опишите ваш запрос..."
+                        rows="4"
+                    ></textarea>
+
+                </div>
+
+                <button type="submit" class="main-button">
+                    Отправить заявку →
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =================================
+     КОНТАКТЫ
+================================= -->
+
+<section class="container section" id="contacts">
+
+    <h2 class="section-title">
+        Свяжитесь с нами
+    </h2>
+
+    <div class="contacts-grid">
+
+        <div class="contacts-info">
+
+            <h3>Контактная информация</h3>
+
+            <div class="contact-item">
+
+                <span>Телефон</span>
+
+                <a href="tel:88005553535">
+                    8 (800) 555-35-35
+                </a>
+
+            </div>
+
+            <div class="contact-item">
+
+                <span>Электронная почта</span>
+
+                <a href="mailto:info@buildtech.ru">
+                    info@buildtech.ru
+                </a>
+
+            </div>
+
+            <div class="contact-item">
+
+                <span>Компания</span>
+
+                <p>
+                    BuildTech — строительное оборудование
+                </p>
+
+            </div>
+
+            <div class="contact-item">
+
+                <span>График работы</span>
+
+                <p>Пн–Пт: 09:00–18:00</p>
+
+            </div>
+
+        </div>
+
+        <div class="contact-form-wrapper">
+
+            <h3>Напишите нам</h3>
+
+            <form id="contact-form">
+
+                <div class="form-group">
+
+                    <label for="contact-name">
+                        Ваше имя *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="contact-name"
+                        name="name"
+                        placeholder="Введите имя"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="contact-email">
+                        Электронная почта *
+                    </label>
+
+                    <input
+                        type="email"
+                        id="contact-email"
+                        name="email"
+                        placeholder="example@mail.ru"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="contact-message">
+                        Сообщение *
+                    </label>
+
+                    <textarea
+                        id="contact-message"
+                        name="message"
+                        placeholder="Введите ваше сообщение"
+                        rows="4"
+                        required
+                    ></textarea>
+
+                </div>
+
+                <button type="submit" class="main-button">
+                    Отправить сообщение →
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- =================================
+     ПОДВАЛ
+================================= -->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="footer-content">
+
+            <div class="footer-column">
+
+                <div class="footer-logo">
+                    BuildTech
+                </div>
+
+                <p>
+                    Поставка оборудования
+                    для строительных предприятий.
+                </p>
+
+                <div class="copyright">
+                    © 2026 BuildTech. Все права защищены.
+                </div>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Каталог</h3>
+
+                <a href="catalog.html?category=Спецтехника">
+                    Спецтехника
+                </a>
+
+                <a href="catalog.html?category=Инструменты">
+                    Инструменты
+                </a>
+
+                <a href="catalog.html?category=Комплектующие">
+                    Комплектующие
+                </a>
+
+                <a href="catalog.html?category=Оснастка">
+                    Оснастка
+                </a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Компания</h3>
+
+                <a href="index.html#about">О нас</a>
+
+                <a href="index.html#delivery">Доставка</a>
+
+                <a href="index.html#contacts">Контакты</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Телефон</h3>
+
+                <a href="tel:88005553535" class="footer-phone">
+                    +7 (800) 555-35-35
+                </a>
+
+                <a href="index.html#request">
+                    Оставить заявку
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- =================================
+     УВЕДОМЛЕНИЯ
+================================= -->
+
+<div class="toast" id="toast">
+    Ваша заявка успешно отправлена!
+</div>
+
+<!-- =================================
+     JAVASCRIPT
+================================= -->
+
+<script>
+
+// =================================
+// ПРОВЕРКА АВТОРИЗАЦИИ
+// =================================
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    const profileLink = document.getElementById('nav-profile-link');
+
+    if (!profileLink) return;
+
+    if (localStorage.getItem('isLoggedIn') === 'true') {
+
+        profileLink.href = 'profile.html';
+
+    } else {
+
+        profileLink.href = 'login.html';
+
+    }
+
+});
+
+// =================================
+// УВЕДОМЛЕНИЯ
+// =================================
+
+const toast = document.getElementById('toast');
+
+let toastTimer;
+
+function showMessage(message) {
+
+    if (!toast) return;
+
+    toast.textContent = message;
+
+    toast.classList.add('show');
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+
+        toast.classList.remove('show');
+
+    }, 3000);
+
+}
+
+// =================================
+// ПОИСК В ШАПКЕ
+// =================================
+
+const searchButton = document.getElementById('search-button');
+
+const searchBox = document.getElementById('search-box');
+
+const searchInput = document.getElementById('search-input');
+
+const searchSubmit = document.getElementById('search-submit');
+
+if (searchButton && searchBox && searchInput) {
+
+    searchButton.addEventListener('click', function(event) {
+
+        event.preventDefault();
+
+        searchBox.classList.toggle('active');
+
+        if (searchBox.classList.contains('active')) {
+
+            searchInput.focus();
+
+        }
+
+    });
+
+}
+
+// =================================
+// ПЕРЕХОД В КАТАЛОГ С ПОИСКОМ
+// =================================
+
+function searchProduct() {
+
+    const value = searchInput.value.trim();
+
+    if (value === '') {
+
+        showMessage('Введите название товара');
+
+        searchInput.focus();
+
+        return;
+
+    }
+
+    window.location.href =
+        'catalog.html?search=' + encodeURIComponent(value);
+
+}
+
+if (searchSubmit) {
+
+    searchSubmit.addEventListener('click', searchProduct);
+
+}
+
+if (searchInput) {
+
+    searchInput.addEventListener('keydown', function(event) {
+
+        if (event.key === 'Enter') {
+
+            searchProduct();
+
+        }
+
+        if (event.key === 'Escape') {
+
+            searchBox.classList.remove('active');
+
+        }
+
+    });
+
+}
+
+// =================================
+// ЗАКРЫТИЕ ПОИСКА ПРИ КЛИКЕ ВНЕ
+// =================================
+
+document.addEventListener('click', function(event) {
+
+    if (!searchBox || !searchButton) return;
+
+    if (
+        !searchBox.contains(event.target) &&
+        !searchButton.contains(event.target)
+    ) {
+
+        searchBox.classList.remove('active');
+
+    }
+
+});
+
+// =================================
+// СОХРАНЕНИЕ ЗАЯВКИ
+// =================================
+
+const reqForm = document.getElementById('request-form');
+
+if (reqForm) {
+
+    reqForm.addEventListener('submit', function(event) {
+
+        event.preventDefault();
+
+        const formData = new FormData(this);
+
+        const requestData = {
+
+            id: Date.now(),
+
+            name: formData.get('name'),
+
+            phone: formData.get('phone'),
+
+            product: formData.get('product'),
+
+            message: formData.get('message'),
+
+            date: new Date().toLocaleString('ru-RU')
+
+        };
+
+        let requests = [];
+
+        try {
+
+            requests = JSON.parse(
+                localStorage.getItem('buildtechRequests') || '[]'
+            );
+
+            if (!Array.isArray(requests)) requests = [];
+
+        } catch (error) {
+
+            requests = [];
+
+        }
+
+        requests.push(requestData);
+
+        localStorage.setItem(
+            'buildtechRequests',
+            JSON.stringify(requests)
+        );
+
+        showMessage('Заявка успешно сохранена!');
+
+        this.reset();
+
+    });
+
+}
+
+// =================================
+// СОХРАНЕНИЕ СООБЩЕНИЯ
+// =================================
+
+const contactForm = document.getElementById('contact-form');
+
+if (contactForm) {
+
+    contactForm.addEventListener('submit', function(event) {
+
+        event.preventDefault();
+
+        const formData = new FormData(this);
+
+        const contactData = {
+
+            id: Date.now(),
+
+            name: formData.get('name'),
+
+            email: formData.get('email'),
+
+            message: formData.get('message'),
+
+            date: new Date().toLocaleString('ru-RU')
+
+        };
+
+        let messages = [];
+
+        try {
+
+            messages = JSON.parse(
+                localStorage.getItem('buildtechMessages') || '[]'
+            );
+
+            if (!Array.isArray(messages)) messages = [];
+
+        } catch (error) {
+
+            messages = [];
+
+        }
+
+        messages.push(contactData);
+
+        localStorage.setItem(
+            'buildtechMessages',
+            JSON.stringify(messages)
+        );
+
+        showMessage('Сообщение успешно сохранено!');
+
+        this.reset();
+
+    });
+
+}
+
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const burgerBtn = document.getElementById('burger-btn');
+        const navLinks = document.getElementById('nav-links');
+        
+        if (!burgerBtn || !navLinks) return;
+
+        // Клик по бургеру
+        burgerBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            // Переключаем класс у кнопки (для анимации) и у меню (для показа)
+            burgerBtn.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Если нажали на ссылку в меню, закрываем его
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                burgerBtn.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+    });
+</script>
+</body>
+</html>

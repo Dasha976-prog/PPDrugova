@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Товар | BuildTech</title>
+    <link rel="stylesheet" href="style/product.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ВЕРХНЯЯ ШАПКА -->
+<header class="top-header">
+    <div class="header-left">
+        <a href="index.html" class="logo">BUILDTECH</a>
+        <span class="header-description">Поставка строительного оборудования</span>
+    </div>
+
+    <div class="header-right">
+        <svg class="phone-icon" viewBox="0 0 24 24" fill="none">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2
+            19.8 19.8 0 0 1-8.63-3.07
+            19.5 19.5 0 0 1-6-6
+            19.8 19.8 0 0 1-3.07-8.63
+            A2 2 0 0 1 4.12 2h3a2 2 0 0 1 2 1.72
+            c.12.96.36 1.9.72 2.8
+            a2 2 0 0 1-.45 2.11L8.1 9.93
+            a16 16 0 0 0 6 6l1.3-1.29
+            a2 2 0 0 1 2.11-.45
+            c.9.36 1.84.6 2.8.72
+            A2 2 0 0 1 22 16.92Z"
+            stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <a class="phone" href="tel:88005553535">8 (800) 555-35-35</a>
+    </div>
+</header>
+
+<!-- НАВИГАЦИЯ -->
+<nav class="navigation">
+    <div class="nav-links">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="index.html#about">О компании</a>
+        <a href="index.html#delivery">Доставка</a>
+        <a href="index.html#contacts">Контакты</a>
+    </div>
+
+    <div class="nav-actions">
+
+        <!-- ПОИСК -->
+        <div class="search-wrapper">
+            <button class="nav-search" id="search-button" type="button">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="10.8" cy="10.8" r="7.5"
+                        stroke="currentColor" stroke-width="2.4"/>
+                    <path d="M16.5 16.5L21 21"
+                        stroke="currentColor" stroke-width="2.4"
+                        stroke-linecap="round"/>
+                </svg>
+                <span>Поиск</span>
+            </button>
+
+            <div class="search-box" id="search-box">
+                <input type="text" id="search-input"
+                    placeholder="Введите название товара">
+                <button id="search-submit" type="button">Найти</button>
+            </div>
+        </div>
+
+        <!-- СПИСОК ЗАПРОСА -->
+        <a href="request-list.html" class="request-action">
+            <svg viewBox="0 0 24 24" fill="none">
+                <path d="M6 3H14L19 8V21H6V3Z"
+                    stroke="currentColor" stroke-width="2"
+                    stroke-linejoin="round"/>
+                <path d="M14 3V8H19"
+                    stroke="currentColor" stroke-width="2"/>
+                <path d="M9 14L11 16L15 12"
+                    stroke="#F26522" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <span>Запрос <span id="request-count">0</span></span>
+        </a>
+
+        <!-- ПРОФИЛЬ -->
+        <a href="profile.html" class="profile-action" id="profile-link">
+            <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="9.5"
+                    stroke="currentColor" stroke-width="2"/>
+                <circle cx="12" cy="8" r="3"
+                    stroke="currentColor" stroke-width="2"/>
+                <path d="M5.5 19C6.5 15.8 9 14 12 14
+                    S17.5 15.8 18.5 19"
+                    stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round"/>
+            </svg>
+            <span>Профиль</span>
+        </a>
+    </div>
+</nav>
+
+<!-- ОСНОВНАЯ ЧАСТЬ -->
+<main class="main-container">
+
+    <div class="breadcrumbs">
+        <a href="index.html">Главная</a>
+        <span>/</span>
+        <a href="catalog.html">Каталог</a>
+        <span>/</span>
+        <span id="crumb-name">Товар</span>
+    </div>
+
+    <section class="product-card">
+
+        <!-- ИЗОБРАЖЕНИЕ -->
+        <div class="product-image-block">
+            <div class="product-image">
+                <img id="image" src="" alt="">
+
+                <div class="image-placeholder" id="placeholder">
+                    Изображение отсутствует
+                </div>
+            </div>
+        </div>
+
+        <!-- ИНФОРМАЦИЯ -->
+        <div class="product-info">
+
+            <div class="product-top">
+                <span class="product-sku" id="sku"></span>
+                <span class="product-category" id="category"></span>
+            </div>
+
+            <h1 id="name">Название товара</h1>
+
+            <p class="product-description" id="description"></p>
+
+            <div class="availability" id="availability"></div>
+
+            <div class="price-block">
+                <span class="price-label">Цена</span>
+                <div class="price" id="price"></div>
+            </div>
+
+            <div class="product-buttons">
+
+                <!-- ДОБАВЛЕНИЕ В ЗАПРОС -->
+                <button class="add-button" id="add" type="button">
+                    <span>В список запроса</span>
+                    <span class="button-count" id="button-count"></span>
+                </button>
+
+                <!-- PDF -->
+                <a class="pdf-button" id="download-manual"
+                    href="#" download
+                    aria-label="Скачать инструкцию PDF"
+                    title="Скачать инструкцию PDF">
+
+                    <svg viewBox="0 0 24 24" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 3V16"
+                            stroke="white" stroke-width="2.5"
+                            stroke-linecap="round"/>
+                        <path d="M6 10L12 16L18 10"
+                            stroke="white" stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"/>
+                        <path d="M4 20H20"
+                            stroke="white" stroke-width="2.5"
+                            stroke-linecap="round"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ХАРАКТЕРИСТИКИ -->
+    <section class="specifications-section">
+        <h2>Характеристики</h2>
+
+        <div class="specifications" id="specs"></div>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-content">
+        <a href="index.html" class="footer-logo">BUILDTECH</a>
+        <p>Поставка строительного оборудования</p>
+        <a href="tel:88005553535">8 (800) 555-35-35</a>
+    </div>
+</footer>
+
+<!-- УВЕДОМЛЕНИЕ -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================
+   МАССИВ ТОВАРОВ
+========================================= */
+
+const PRODUCTS = [
+    ["BT-2048","Строительный кран","850000","images/crane.jpg","Подъёмное оборудование","BuildTech","Кран","25 т","Строительство","12000 кг","12 месяцев","Новый","В наличии","Строительный кран для подъёма и перемещения строительных материалов."],
+    ["BT-1050","Бетономешалка","45000","images/mixer.jpg","Бетонное оборудование","BuildTech","Бетономешалка","220 В","Бетонные работы","120 кг","12 месяцев","Новый","Бетономешалка для приготовления бетонных смесей."],
+    ["BT-3080","Виброплита","68000","images/plate.jpg","Дорожное оборудование","BuildTech","Виброплита","6.5 л.с.","Уплотнение","95 кг","12 месяцев","Новый","Виброплита для уплотнения грунта и дорожных покрытий."],
+    ["BT-4012","Бензогенератор","52000","images/generator.jpg","Электрооборудование","BuildTech","Генератор","5 кВт","Энергоснабжение","85 кг","12 месяцев","Новый","Бензиновый генератор для автономного электроснабжения."],
+    ["BT-5021","Перфоратор","18500","images/perforator.jpg","Электроинструмент","BuildTech","Перфоратор","1200 Вт","Бурение","6 кг","12 месяцев","Новый","Перфоратор для строительных и монтажных работ."],
+    ["BT-6025","Строительный компрессор","72000","images/compressor.jpg","Пневмооборудование","BuildTech","Компрессор","3 кВт","Пневмоинструмент","110 кг","12 месяцев","Новый","Компрессор для подачи сжатого воздуха."],
+    ["BT-7030","Шлифовальная машина","14000","images/grinder.jpg","Электроинструмент","BuildTech","Шлифмашина","900 Вт","Шлифование","4 кг","12 месяцев","Новый","Шлифовальная машина для обработки поверхностей."],
+    ["BT-8040","Отбойный молоток","28000","images/jackhammer.jpg","Электроинструмент","BuildTech","Отбойный молоток","1700 Вт","Демонтаж","16 кг","12 месяцев","Новый","Отбойный молоток для демонтажных работ."],
+    ["BT-9050","Лебёдка строительная","38000","images/winch.jpg","Подъёмное оборудование","BuildTech","Лебёдка","1.5 кВт","Подъём грузов","45 кг","12 месяцев","Новый","Лебёдка для подъёма строительных материалов."],
+    ["BT-1060","Растворонасос","125000","images/mortar-pump.jpg","Бетонное оборудование","BuildTech","Растворонасос","7.5 кВт","Подача раствора","320 кг","12 месяцев","Новый","Оборудование для подачи строительного раствора."],
+    ["BT-1070","Электрическая дрель","8500","images/drill.jpg","Электроинструмент","BuildTech","Дрель","750 Вт","Сверление","2.5 кг","12 месяцев","Новый","Электрическая дрель для монтажных работ."],
+    ["BT-1080","Ударная дрель","11000","images/impact-drill.jpg","Электроинструмент","BuildTech","Ударная дрель","900 Вт","Сверление","3 кг","12 месяцев","Новый","Ударная дрель для работы с различными материалами."],
+    ["BT-1090","Циркулярная пила","16000","images/saw.jpg","Электроинструмент","BuildTech","Циркулярная пила","1400 Вт","Распил","5 кг","12 месяцев","Новый","Циркулярная пила для распила древесины."],
+    ["BT-1100","Торцовочная пила","32000","images/miter-saw.jpg","Электроинструмент","BuildTech","Торцовочная пила","1800 Вт","Распил","14 кг","12 месяцев","Новый","Торцовочная пила для точного реза материалов."],
+    ["BT-1110","Строительный пылесос","24000","images/vacuum.jpg","Уборочное оборудование","BuildTech","Пылесос","1600 Вт","Уборка","12 кг","12 месяцев","Новый","Строительный пылесос для удаления пыли и мусора."],
+    ["BT-1120","Тепловая пушка","19000","images/heater.jpg","Тепловое оборудование","BuildTech","Тепловая пушка","15 кВт","Обогрев","18 кг","12 месяцев","Новый","Тепловая пушка для обогрева строительных помещений."],
+    ["BT-1130","Сварочный аппарат","22000","images/welding.jpg","Сварочное оборудование","BuildTech","Сварочный аппарат","250 А","Сварка","8 кг","12 месяцев","Новый","Сварочный аппарат для монтажных работ."],
+    ["BT-1140","Плиткорез","15000","images/tile-cutter.jpg","Инструмент","BuildTech","Плиткорез","1200 Вт","Резка плитки","9 кг","12 месяцев","Новый","Плиткорез для обработки керамической плитки."],
+    ["BT-1150","Лазерный нивелир","12500","images/laser.jpg","Измерительное оборудование","BuildTech","Нивелир","360°","Разметка","2 кг","12 месяцев","Новый","Лазерный нивелир для строительной разметки."],
+    ["BT-1160","Ручной штабелер","68000","images/stacker.jpg","Складское оборудование","BuildTech","Штабелер","1.5 т","Перемещение грузов","250 кг","12 месяцев","Новый","Ручной штабелер для перемещения грузов."],
+    ["BT-1170","Подъёмник строительный","180000","images/lift.jpg","Подъёмное оборудование","BuildTech","Подъёмник","500 кг","Подъём грузов","650 кг","12 месяцев","Новый","Строительный подъёмник для монтажных работ."],
+    ["BT-1180","Мотопомпа","35000","images/pump.jpg","Насосное оборудование","BuildTech","Мотопомпа","6.5 л.с.","Перекачивание воды","30 кг","12 месяцев","Новый","Мотопомпа для откачивания и подачи воды."],
+    ["BT-1190","Трамбовка","78000","images/breaker.jpg","Дорожное оборудование","BuildTech","Трамбовка","4 кВт","Уплотнение грунта","75 кг","12 месяцев","Новый","Трамбовка для уплотнения грунта."],
+    ["BT-1200","Электрическая таль","42000","images/hoist.jpg","Подъёмное оборудование","BuildTech","Таль","1 т","Подъём грузов","35 кг","12 месяцев","Новый","Электрическая таль для подъёма грузов."],
+    ["BT-1210","Строительные леса","55000","images/scaffold.jpg","Строительное оборудование","BuildTech","Леса","6 м","Работа на высоте","180 кг","12 месяцев","Новый","Комплект строительных лесов."],
+    ["BT-1220","Промышленный вентилятор","21000","images/fan.jpg","Вентиляционное оборудование","BuildTech","Вентилятор","1.1 кВт","Вентиляция","28 кг","12 месяцев","Новый","Промышленный вентилятор для вентиляции помещений."],
+    ["BT-1230","Пневмогайковёрт","12000","images/wrench.jpg","Пневмоинструмент","BuildTech","Гайковёрт","700 Нм","Монтаж","3 кг","12 месяцев","Новый","Пневмогайковёрт для монтажных работ."],
+    ["BT-1240","Шуруповёрт","9500","images/driver.jpg","Электроинструмент","BuildTech","Шуруповёрт","18 В","Монтаж","2 кг","12 месяцев","Новый","Шуруповёрт для крепёжных работ."],
+    ["BT-1250","Мобильный прожектор","8500","images/light.jpg","Осветительное оборудование","BuildTech","Прожектор","100 Вт","Освещение","5 кг","12 месяцев","Новый","Мобильный прожектор для строительных площадок."],
+    ["BT-1260","Арматурогиб","48000","images/bender.jpg","Арматурное оборудование","BuildTech","Арматурогиб","3 кВт","Обработка арматуры","95 кг","12 месяцев","Новый","Станок для гибки арматуры."],
+    ["BT-1270","Дорожный каток","420000","images/roller.jpg","Дорожное оборудование","BuildTech","Каток","35 кВт","Уплотнение покрытия","2800 кг","12 месяцев","Новый","Дорожный каток для уплотнения покрытий."]
+];
+
+
+/* =========================================
+   ВЫБОР ТОВАРА ПО ID
+========================================= */
+
+const productId = new URLSearchParams(window.location.search).get("id");
+
+const productData = PRODUCTS.find(item => item[0] === productId)
+    || PRODUCTS[0];
+
+const product = {
+    id: productData[0],
+    name: productData[1],
+    price: productData[2],
+    image: productData[3],
+    category: productData[4],
+    brand: productData[5],
+    type: productData[6],
+    power: productData[7],
+    usage: productData[8],
+    weight: productData[9],
+    warranty: productData[10],
+    condition: productData[11],
+    availability: productData[12],
+    description: productData[13]
+};
+
+
+/* =========================================
+   ЗАПОЛНЕНИЕ СТРАНИЦЫ
+========================================= */
+
+document.title = product.name + " | BuildTech";
+
+document.getElementById("crumb-name").textContent = product.name;
+document.getElementById("sku").textContent = product.id;
+document.getElementById("category").textContent = product.category;
+document.getElementById("name").textContent = product.name;
+document.getElementById("description").textContent = product.description;
+document.getElementById("availability").textContent = product.availability;
+document.getElementById("price").textContent =
+    Number(product.price).toLocaleString("ru-RU") + " ₽";
+
+const imageElement = document.getElementById("image");
+const placeholder = document.getElementById("placeholder");
+
+imageElement.src = product.image;
+imageElement.alt = product.name;
+
+imageElement.onload = function() {
+    placeholder.style.display = "none";
+    imageElement.style.display = "block";
+};
+
+imageElement.onerror = function() {
+    imageElement.style.display = "none";
+    placeholder.style.display = "flex";
+};
+
+
+/* =========================================
+   ХАРАКТЕРИСТИКИ
+========================================= */
+
+const specs = [
+    ["Артикул", product.id],
+    ["Категория", product.category],
+    ["Производитель", product.brand],
+    ["Тип оборудования", product.type],
+    ["Мощность / параметр", product.power],
+    ["Область применения", product.usage],
+    ["Вес", product.weight],
+    ["Гарантия", product.warranty],
+    ["Состояние", product.condition],
+    ["Наличие", product.availability]
+];
+
+document.getElementById("specs").innerHTML = specs.map(item => `
+    <div class="spec-row">
+        <span class="spec-label">${item[0]}</span>
+        <span class="spec-value">${item[1]}</span>
+    </div>
+`).join("");
+
+
+/* =========================================
+   PDF ИНСТРУКЦИЯ
+========================================= */
+
+const manual = document.getElementById("download-manual");
+
+manual.href = "manuals/" + product.id + ".pdf";
+manual.download = product.id + ".pdf";
+
+
+/* =========================================
+   СПИСОК ЗАПРОСА LOCAL STORAGE
+========================================= */
+
+const REQUEST_KEY = "buildtechRequest";
+
+function getRequest() {
+    try {
+        return JSON.parse(localStorage.getItem(REQUEST_KEY)) || [];
+    } catch {
+        return [];
+    }
+}
+
+function saveRequest(items) {
+    localStorage.setItem(REQUEST_KEY, JSON.stringify(items));
+}
+
+function updateCount() {
+    const items = getRequest();
+
+    const total = items.reduce((sum, item) => {
+        return sum + Number(item.quantity || 0);
+    }, 0);
+
+    document.getElementById("request-count").textContent = total;
+}
+
+function updateButtonCount() {
+    const items = getRequest();
+
+    const item = items.find(i => i.id === product.id);
+
+    const counter = document.getElementById("button-count");
+
+    if (item && item.quantity > 0) {
+        counter.textContent = "(" + item.quantity + ")";
+    } else {
+        counter.textContent = "";
+    }
+}
+
+
+/* =========================================
+   УВЕДОМЛЕНИЕ
+========================================= */
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(window.toastTimer);
+
+    window.toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2500);
+}
+
+
+/* =========================================
+   ДОБАВИТЬ В СПИСОК
+========================================= */
+
+document.getElementById("add").addEventListener("click", function() {
+
+    const items = getRequest();
+
+    const existing = items.find(item => item.id === product.id);
+
+    if (existing) {
+        existing.quantity = Number(existing.quantity || 0) + 1;
+    } else {
+        items.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            quantity: 1
+        });
+    }
+
+    saveRequest(items);
+
+    updateCount();
+    updateButtonCount();
+
+    showToast("Товар добавлен в список запроса");
+});
+
+
+/* =========================================
+   ПОИСК
+========================================= */
+
+const searchButton = document.getElementById("search-button");
+const searchBox = document.getElementById("search-box");
+const searchInput = document.getElementById("search-input");
+
+searchButton.addEventListener("click", function() {
+    searchBox.classList.toggle("active");
+
+    if (searchBox.classList.contains("active")) {
+        searchInput.focus();
+    }
+});
+
+function performSearch() {
+    const query = searchInput.value.trim();
+
+    if (query) {
+        window.location.href =
+            "catalog.html?search=" + encodeURIComponent(query);
+    }
+}
+
+document.getElementById("search-submit")
+    .addEventListener("click", performSearch);
+
+searchInput.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+        performSearch();
+    }
+});
+
+
+/* =========================================
+   ПРОФИЛЬ
+========================================= */
+
+const profileLink = document.getElementById("profile-link");
+
+if (localStorage.getItem("isLoggedIn") === "true") {
+    profileLink.href = "profile.html";
+} else {
+    profileLink.href = "login.html";
+}
+
+
+/* =========================================
+   ИНИЦИАЛИЗАЦИЯ
+========================================= */
+
+updateCount();
+updateButtonCount();
+
+</script>
+<script>
+    // РАБОТА БУРГЕР-МЕНЮ
+    document.addEventListener('DOMContentLoaded', function() {
+        const burgerBtn = document.getElementById('burger-btn');
+        const navLinks = document.getElementById('nav-links');
+        
+        if (burgerBtn && navLinks) {
+            burgerBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                burgerBtn.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+
+            // Закрываем меню при клике на ссылку
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    burgerBtn.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+        }
+    });
+</script>
+</body>
+</html>

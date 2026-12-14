@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список запроса | BuildTech</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style/request-list.css">
+    
+    <style>
+        /* Дополнительные стили для чекбоксов в таблице */
+        .checkbox-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+        }
+        .checkbox-cell input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #F26522;
+        }
+        /* Обновляем сетку таблицы, чтобы влез чекбокс */
+        .table-head, .request-row {
+            grid-template-columns: 40px minmax(0, 2fr) minmax(100px, 1fr) minmax(120px, 1fr) 80px;
+        }
+        @media (max-width: 768px) {
+            .table-head, .request-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .checkbox-cell {
+                justify-content: flex-start;
+                width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ШАПКА -->
+<header class="top-header">
+    <div class="header-left">
+        <a href="index.html" class="logo">BUILDTECH</a>
+        <span class="header-description">Поставка строительного оборудования</span>
+    </div>
+
+    <div class="header-right">
+        <div class="phone">
+            <svg viewBox="0 0 28 28">
+                <path d="M4 6 Q4 20 18 20 L22 16 Q22 14 20 12 Q18 10 16 12 L14 14 Q10 12 8 8 L10 6 Q12 4 10 2 Q8 0 6 4 Z" class="phone-icon"/>
+            </svg>
+            <a href="tel:88005553535">8 (800) 555-35-35</a>
+        </div>
+    </div>
+</header>
+
+<!-- НАВИГАЦИЯ -->
+<nav class="navigation">
+    <div class="nav-links">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="index.html#about">О компании</a>
+        <a href="index.html#delivery">Доставка</a>
+        <a href="index.html#contacts">Контакты</a>
+    </div>
+
+    <div class="nav-actions">
+        <a class="nav-action search-action" id="search-button" href="#">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+            <span>Поиск</span>
+        </a>
+        <a class="nav-action request-action" href="request-list.html">
+            <svg viewBox="0 0 24 28"><path d="M6 3 H14 L19 8 V24 H6 Z" class="request-document"/><path d="M14 3 V8 H19" class="request-document"/><path d="M9 16 L11.5 18.5 L16 13.5" class="request-check"/></svg>
+            <span>Запрос</span>
+            <span class="header-request-count" id="header-request-count">0</span>
+        </a>
+        <a class="nav-action nav-profile" href="login.html" id="profileLink">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="4"/><path d="M5 20 Q12 14 19 20"/></svg>
+            <span>Профиль</span>
+        </a>
+    </div>
+
+    <div class="search-box" id="search-box">
+        <input type="text" id="search-input" placeholder="Введите название товара...">
+        <button type="button" id="search-submit">Найти</button>
+    </div>
+</nav>
+
+<!-- ОСНОВНАЯ ЧАСТЬ -->
+<main class="request-page">
+    <div class="page-heading">
+        <h1>Список запроса</h1>
+        <p>Отметьте товары, которые хотите включить в заявку</p>
+    </div>
+
+<section class="request-table-wrap">
+    <div class="request-scroll">
+        <div class="request-table" id="requestItems"></div>
+    </div>
+
+        <div class="empty-request" id="emptyRequest">
+            <p>Ваш список пока пуст. Добавьте оборудование из каталога.</p>
+            <a href="catalog.html" class="primary-button">Перейти в каталог</a>
+        </div>
+
+        <div class="request-total" id="requestTotal" hidden>
+            <strong>Итого: <span id="totalPrice">0 ₽</span></strong>
+            <button type="button" class="submit-button" id="checkoutButton">Оформить заявку →</button>
+        </div>
+    </section>
+
+    <aside class="request-form-wrapper" id="requestFormWrapper" hidden>
+        <h2>Оформить заявку</h2>
+        <form id="requestForm">
+            <label>Ваше имя *<input type="text" id="customerName" required minlength="2" placeholder="Введите имя"></label>
+            <label>Телефон *<input type="tel" id="customerPhone" required minlength="6" placeholder="+7 (___) ___-__-__"></label>
+            <label>Электронная почта<input type="email" id="customerEmail" placeholder="example@mail.ru"></label>
+            <label>Комментарий<textarea id="customerComment" rows="4" placeholder="Дополнительная информация..."></textarea></label>
+            <label class="agreement">
+                <input type="checkbox" id="agreement" required>
+                <span>Я согласен(на) на обработку персональных данных</span>
+            </label>
+            <button type="submit" class="submit-button">Отправить заявку</button>
+        </form>
+    </aside>
+</main>
+
+<!-- ПОДВАЛ -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <div class="footer-logo">BuildTech</div>
+                <p>Поставка оборудования для строительных предприятий.</p>
+                <div class="copyright">© 2026 BuildTech. Все права защищены.</div>
+            </div>
+            <div class="footer-column">
+                <h3>Каталог</h3>
+                <a href="catalog.html?category=Спецтехника">Спецтехника</a>
+                <a href="catalog.html?category=Инструменты">Инструменты</a>
+                <a href="catalog.html?category=Комплектующие">Комплектующие</a>
+                <a href="catalog.html?category=Оснастка">Оснастка</a>
+            </div>
+            <div class="footer-column">
+                <h3>Компания</h3>
+                <a href="index.html#about">О нас</a>
+                <a href="index.html#delivery">Доставка</a>
+                <a href="index.html#contacts">Контакты</a>
+            </div>
+            <div class="footer-column">
+                <h3>Телефон</h3>
+                <a href="tel:88005553535" class="footer-phone">+7 (800) 555-35-35</a>
+                <a href="index.html#request">Оставить заявку</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+    const money = value => new Intl.NumberFormat('ru-RU').format(value) + ' ₽';
+
+    // ПОЛУЧЕНИЕ СПИСКА
+    function getRequestItems() {
+        try {
+            const data = JSON.parse(localStorage.getItem('buildtechRequest'));
+            return Array.isArray(data) ? data : [];
+        } catch (e) { return []; }
+    }
+
+    // СОХРАНЕНИЕ СПИСКА
+    function saveRequestItems(items) {
+        localStorage.setItem('buildtechRequest', JSON.stringify(items));
+        renderRequestItems();
+    }
+
+    // ЭСКЕЙП HTML
+    function escapeHTML(value) {
+        return String(value ?? '').replace(/[&<>"']/g, c => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+        }[c]));
+    }
+
+    // ОТОБРАЖЕНИЕ СПИСКА
+    function renderRequestItems() {
+        const items = getRequestItems();
+        const container = document.getElementById('requestItems');
+        const empty = document.getElementById('emptyRequest');
+        const totalWrap = document.getElementById('requestTotal');
+
+        // Счётчик в шапке (всего товаров)
+        document.getElementById('header-request-count').textContent = items.reduce((sum, item) => {
+            return sum + Math.max(0, Number(item.quantity) || 0);
+        }, 0);
+
+        if (!items.length) {
+            container.innerHTML = '';
+            empty.hidden = false;
+            totalWrap.hidden = true;
+            return;
+        }
+
+        empty.hidden = true;
+        totalWrap.hidden = false;
+
+        // Генерация таблицы (добавлен чекбокс)
+        container.innerHTML = `
+            <div class="table-head">
+                <span></span> <!-- Место под чекбокс -->
+                <span>ТОВАР</span>
+                <span>ЦЕНА</span>
+                <span>КОЛИЧЕСТВО</span>
+                <span>УДАЛИТЬ</span>
+            </div>
+        ` + items.map((item, i) => {
+            const q = Math.max(1, Math.floor(Number(item.quantity) || 1));
+            const p = Math.max(0, Number(item.price) || 0);
+            // По умолчанию все товары выбраны
+            const isChecked = item.selected !== false ? 'checked' : '';
+
+            return `
+                <article class="request-row">
+                    <div class="checkbox-cell">
+                        <input type="checkbox" data-select="${i}" ${isChecked} aria-label="Выбрать товар">
+                    </div>
+
+                    <div class="product-cell">
+                        <div class="product-image">BT</div>
+                        <div>
+                            <h3>${escapeHTML(item.name)}</h3>
+                            <span class="item-code">${escapeHTML(item.id || '')}</span>
+                        </div>
+                    </div>
+
+                    <div class="price-cell">${money(p)}</div>
+
+                    <div class="quantity-cell">
+                        <input type="number" min="1" max="999" value="${q}" data-quantity="${i}" aria-label="Количество">
+                    </div>
+
+                    <button class="remove-item" data-remove="${i}" aria-label="Удалить товар">×</button>
+                </article>
+            `;
+        }).join('');
+
+        updateTotal();
+    }
+
+    // ПЕРЕСЧЕТ ИТОГОВОЙ СУММЫ (ТОЛЬКО ВЫБРАННЫЕ)
+    function updateTotal() {
+        const items = getRequestItems();
+        let total = 0;
+
+        items.forEach(item => {
+            // Считаем только те, у которых selected !== false
+            if (item.selected !== false) {
+                const price = Math.max(0, Number(item.price) || 0);
+                const quantity = Math.max(1, Math.floor(Number(item.quantity) || 1));
+                total += price * quantity;
+            }
+        });
+
+        document.getElementById('totalPrice').textContent = money(total);
+    }
+
+    const container = document.getElementById('requestItems');
+
+    // ИЗМЕНЕНИЕ КОЛИЧЕСТВА
+    container.addEventListener('change', event => {
+        if (event.target.dataset.quantity !== undefined) {
+            const items = getRequestItems();
+            const i = Number(event.target.dataset.quantity);
+            if (items[i]) {
+                items[i].quantity = Math.min(999, Math.max(1, Math.floor(Number(event.target.value) || 1)));
+                saveRequestItems(items);
+            }
+        }
+    });
+
+    // ОТМЕТКА ЧЕКБОКСА
+    container.addEventListener('change', event => {
+        if (event.target.dataset.select !== undefined) {
+            const items = getRequestItems();
+            const i = Number(event.target.dataset.select);
+            if (items[i]) {
+                items[i].selected = event.target.checked;
+                saveRequestItems(items); // Пересохраняем и пересчитываем
+            }
+        }
+    });
+
+    // УДАЛЕНИЕ ТОВАРА
+    container.addEventListener('click', event => {
+        const button = event.target.closest('[data-remove]');
+        if (button) {
+            const items = getRequestItems();
+            items.splice(Number(button.dataset.remove), 1);
+            saveRequestItems(items);
+        }
+    });
+
+    // ПОКАЗ ФОРМЫ
+    document.getElementById('checkoutButton').addEventListener('click', () => {
+        const items = getRequestItems();
+        const selectedItems = items.filter(item => item.selected !== false);
+
+        if (selectedItems.length === 0) {
+            alert('Пожалуйста, выберите хотя бы один товар для оформления заявки.');
+            return;
+        }
+
+        const formWrapper = document.getElementById('requestFormWrapper');
+        formWrapper.hidden = false;
+        formWrapper.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // ОТПРАВКА ЗАЯВКИ
+    document.getElementById('requestForm').addEventListener('submit', event => {
+        event.preventDefault();
+        const items = getRequestItems();
+        
+        // Берем только выбранные
+        const selectedItems = items.filter(item => item.selected !== false);
+
+        if (!selectedItems.length) {
+            alert('Выберите хотя бы один товар.');
+            return;
+        }
+
+        const name = document.getElementById('customerName').value.trim();
+        const phone = document.getElementById('customerPhone').value.trim();
+        const email = document.getElementById('customerEmail').value.trim();
+        const comment = document.getElementById('customerComment').value.trim();
+
+        const request = {
+            id: 'REQ-' + Date.now(),
+            customerName: name,
+            customerPhone: phone,
+            customerEmail: email,
+            customerComment: comment,
+            products: selectedItems, // Отправляем только выбранные
+            date: new Date().toLocaleString('ru-RU'),
+            status: 'Новая заявка'
+        };
+
+        // Сохранение заявок
+        let saved = [];
+        try {
+            const stored = JSON.parse(localStorage.getItem('buildtechRequests'));
+            saved = Array.isArray(stored) ? stored : [];
+        } catch (e) { saved = []; }
+
+        saved.push(request);
+        localStorage.setItem('buildtechRequests', JSON.stringify(saved));
+
+        // Удаляем выбранные товары из списка запроса, оставляя невыбранные
+        const remainingItems = items.filter(item => item.selected === false);
+        
+        if (remainingItems.length > 0) {
+            localStorage.setItem('buildtechRequest', JSON.stringify(remainingItems));
+        } else {
+            localStorage.removeItem('buildtechRequest');
+        }
+
+        alert('Ваша заявка успешно оформлена! Наш специалист свяжется с вами.');
+        
+        event.target.reset();
+        renderRequestItems(); // Перерисовываем оставшиеся товары
+        document.getElementById('requestFormWrapper').hidden = true;
+        
+        // Если товаров не осталось, обновим шапку
+        if (remainingItems.length === 0) {
+            document.getElementById('header-request-count').textContent = '0';
+        }
+    });
+
+    // ПОИСК
+    const searchBox = document.getElementById('search-box');
+    document.getElementById('search-button').addEventListener('click', event => {
+        event.preventDefault();
+        searchBox.classList.toggle('open');
+        if (searchBox.classList.contains('open')) {
+            document.getElementById('search-input').focus();
+        }
+    });
+
+    document.getElementById('search-submit').addEventListener('click', () => {
+        const value = document.getElementById('search-input').value.trim();
+        if (value) {
+            location.href = 'catalog.html?search=' + encodeURIComponent(value);
+        }
+    });
+
+    // ПРОФИЛЬ
+    const profile = document.getElementById('profileLink');
+    if (localStorage.getItem('isLoggedIn') === 'true') {
+        profile.href = 'profile.html';
+    }
+
+    // ПЕРВОНАЧАЛЬНАЯ ОТРИСОВКА
+    renderRequestItems();
+</script>
+
+</body>
+</html>
